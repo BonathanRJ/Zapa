@@ -1,0 +1,14 @@
+{
+ "web": 3,
+ "minApp": 3,
+ "files": {
+  "index.html": "0ecfce16ed117293e738870c0905ff34d7c60f74227f9981a72094792e1e7d0c",
+  "catalog.json": "d455157a157bcd03024328434f4b21b66da30a07fab7512e8ca234aa0c6f1b52",
+  "f.woff2": "e93b12bc61bdb1f8d00e385d2586da081433817b298be18f6ae7b2203ed04fd1",
+  "fx.woff2": "915a0d8da593b54d0460b1f890909fd47a8cd612f857b31ba6d59ef5dd55df73"
+ },
+ "apk": {
+  "code": 3,
+  "sha": "22668c98a6f4f97959e69ffe3ce382109a8fc8205147a26ec7829f0dd158c12e"
+ }
+}

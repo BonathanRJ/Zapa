@@ -1,0 +1,4 @@
+<resources>
+  <style name="App" parent="@android:style/Theme.Material.NoActionBar"><item name="android:windowBackground">#ff07262c</item><item name="android:statusBarColor">#ff07262c</item><item name="android:navigationBarColor">#ff051c21</item></style>
+  <style name="Player" parent="@android:style/Theme.Material.NoActionBar.Fullscreen"><item name="android:windowBackground">#ff000000</item><item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item></style>
+</resources>

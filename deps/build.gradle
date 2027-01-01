@@ -1,0 +1,25 @@
+repositories {
+  maven { url 'https://dl.google.com/dl/android/maven2/'; metadataSources { mavenPom(); artifact(); ignoreGradleMetadataRedirection() } }
+  maven { url 'https://repo1.maven.org/maven2/'; metadataSources { mavenPom(); artifact(); ignoreGradleMetadataRedirection() } }
+}
+configurations { app; tools; fw; robo }
+configurations.all { exclude group: "org.jetbrains.kotlin", module: "kotlin-stdlib-common" }
+dependencies {
+  app 'androidx.media3:media3-exoplayer:1.8.0'
+  app 'androidx.media3:media3-exoplayer-hls:1.8.0'
+  app 'androidx.media3:media3-exoplayer-dash:1.8.0'
+  tools 'com.android.tools:r8:8.9.35'
+  tools 'com.android.tools.build:apksig:8.9.1'
+  tools 'com.android.tools.build:aapt2:8.9.1-12782657:linux'
+  fw 'org.robolectric:android-all:14-robolectric-10818077'
+  robo('org.robolectric:robolectric:4.14.1'){ exclude module:'nativeruntime-dist-compat' }
+  robo 'junit:junit:4.13.2'
+}
+['app','tools','fw','robo'].each { c -> tasks.register("get_$c", Copy){ from configurations[c]; into "out/$c" } }
+tasks.register('all'){ dependsOn 'get_app','get_tools','get_fw','get_tools' }
+configurations { inst }
+dependencies { inst 'org.robolectric:android-all-instrumented:14-robolectric-10818077-i7' }
+tasks.register('get_inst', Copy){ from configurations.inst; into 'out/inst' }
+configurations { inst2 }
+dependencies { inst2 'org.robolectric:android-all-instrumented:15-robolectric-12650502-i7' }
+tasks.register('get_inst2', Copy){ from configurations.inst2; into 'out/inst' }
